@@ -1,0 +1,286 @@
+import React, { useState, useEffect } from 'react';
+import { Code, Palette, Zap, Mail, Github, Linkedin, Menu, X, ChevronDown } from 'lucide-react';
+
+export default function Portfolio() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+      
+      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+      const current = sections.find(section => {
+        const el = document.getElementById(section);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          return rect.top <= 100 && rect.bottom >= 100;
+        }
+        return false;
+      });
+      if (current) setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+
+  const skills = [
+    { name: 'HTML/CSS', level: 90, icon: Code },
+    { name: 'JavaScript', level: 85, icon: Zap },
+    { name: 'React', level: 80, icon: Palette },
+    { name: 'Responsive Design', level: 95, icon: Code },
+  ];
+
+  const projects = [
+    {
+      title: 'E-Commerce Platform',
+      desc: 'Modern shopping experience with cart and checkout',
+      tech: ['React', 'CSS3', 'API Integration'],
+      gradient: 'from-purple-500 to-pink-500'
+    },
+    {
+      title: 'Business Dashboard',
+      desc: 'Analytics dashboard with real-time data visualization',
+      tech: ['React', 'Charts', 'Responsive'],
+      gradient: 'from-blue-500 to-cyan-500'
+    },
+    {
+      title: 'Landing Pages',
+      desc: 'High-converting landing pages with animations',
+      tech: ['HTML5', 'CSS3', 'JavaScript'],
+      gradient: 'from-orange-500 to-red-500'
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-slate-900/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            YourName
+          </div>
+          
+          <div className="hidden md:flex gap-8">
+            {['home', 'about', 'skills', 'projects', 'contact'].map(item => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item)}
+                className={`capitalize transition-colors hover:text-purple-400 ${activeSection === item ? 'text-purple-400' : ''}`}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <div className="md:hidden bg-slate-900/95 backdrop-blur-lg">
+            {['home', 'about', 'skills', 'projects', 'contact'].map(item => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item)}
+                className="block w-full text-left px-6 py-3 capitalize hover:bg-purple-500/20"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          {[...Array(50)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute bg-white rounded-full opacity-20"
+              style={{
+                width: Math.random() * 4 + 1 + 'px',
+                height: Math.random() * 4 + 1 + 'px',
+                top: Math.random() * 100 + '%',
+                left: Math.random() * 100 + '%',
+                animation: `float ${Math.random() * 10 + 10}s linear infinite`,
+                animationDelay: Math.random() * 5 + 's'
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="text-center z-10 px-6 animate-fade-in">
+          <h1 className="text-6xl md:text-8xl font-bold mb-6 animate-slide-up">
+            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+              Web Developer
+            </span>
+          </h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8 animate-slide-up" style={{animationDelay: '0.2s'}}>
+            Creating beautiful, responsive websites that stand out
+          </p>
+          <button
+            onClick={() => scrollToSection('projects')}
+            className="bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform animate-slide-up"
+            style={{animationDelay: '0.4s'}}
+          >
+            View My Work
+          </button>
+          <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <ChevronDown size={32} />
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-5xl font-bold mb-12 text-center">About Me</h2>
+          <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl hover:shadow-purple-500/20 transition-all">
+            <p className="text-lg text-gray-300 leading-relaxed mb-6">
+              I'm a passionate web developer with expertise in creating modern, responsive websites. 
+              While I have experience with backend technologies, my true passion lies in crafting 
+              beautiful frontend experiences that engage users and drive results.
+            </p>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              I specialize in turning ideas into reality through clean code, stunning animations, 
+              and user-friendly interfaces. Whether it's a corporate website, landing page, or 
+              web application, I bring creativity and technical excellence to every project.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-4xl mx-auto w-full">
+          <h2 className="text-5xl font-bold mb-12 text-center">Skills</h2>
+          <div className="grid gap-8">
+            {skills.map((skill, idx) => (
+              <div key={idx} className="group">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-3">
+                    <skill.icon className="text-purple-400 group-hover:scale-110 transition-transform" />
+                    <span className="text-xl font-semibold">{skill.name}</span>
+                  </div>
+                  <span className="text-purple-400">{skill.level}%</span>
+                </div>
+                <div className="h-3 bg-white/10 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-1000 ease-out"
+                    style={{
+                      width: `${skill.level}%`,
+                      animation: `slideIn 1s ease-out ${idx * 0.2}s both`
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-6xl mx-auto w-full">
+          <h2 className="text-5xl font-bold mb-12 text-center">Projects</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {projects.map((project, idx) => (
+              <div
+                key={idx}
+                className="group bg-white/10 backdrop-blur-lg rounded-2xl overflow-hidden hover:scale-105 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/30"
+              >
+                <div className={`h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center`}>
+                  <Code size={64} className="opacity-50 group-hover:scale-110 transition-transform" />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
+                  <p className="text-gray-300 mb-4">{project.desc}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tech, i) => (
+                      <span key={i} className="px-3 py-1 bg-purple-500/30 rounded-full text-sm">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="min-h-screen flex items-center py-20 px-6">
+        <div className="max-w-4xl mx-auto w-full text-center">
+          <h2 className="text-5xl font-bold mb-12">Get In Touch</h2>
+          <p className="text-xl text-gray-300 mb-12">
+            Interested in working together? Let's create something amazing!
+          </p>
+          <div className="flex justify-center gap-6 mb-12">
+            <a href="mailto:your.email@example.com" className="bg-white/10 p-4 rounded-full hover:bg-purple-500/30 transition-all hover:scale-110">
+              <Mail size={32} />
+            </a>
+            <a href="https://github.com" className="bg-white/10 p-4 rounded-full hover:bg-purple-500/30 transition-all hover:scale-110">
+              <Github size={32} />
+            </a>
+            <a href="https://linkedin.com" className="bg-white/10 p-4 rounded-full hover:bg-purple-500/30 transition-all hover:scale-110">
+              <Linkedin size={32} />
+            </a>
+          </div>
+          <a
+            href="mailto:your.email@example.com"
+            className="inline-block bg-gradient-to-r from-purple-500 to-pink-500 px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-transform"
+          >
+            Send Me a Message
+          </a>
+        </div>
+      </section>
+
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          50% { transform: translateY(-20px) translateX(10px); }
+        }
+        
+        @keyframes slideIn {
+          from { width: 0; }
+        }
+        
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slide-up {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fade-in {
+          animation: fade-in 1s ease-out;
+        }
+        
+        .animate-slide-up {
+          animation: slide-up 0.8s ease-out;
+          animation-fill-mode: both;
+        }
+      `}</style>
+    </div>
+  );
+}
